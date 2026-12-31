@@ -3916,5 +3916,24 @@ async function resume() {
   else if (a === 'save') { const s = toSession(); live = null; store.del(LIVE); if (s) { state.sessions.push(s); commit('s:' + s.id); toast('Workout saved'); } } else if (a === 'drop') { live = null; store.del(LIVE); render(); }
 }
 </script>
+<button id="google-login-btn" type="button" style="position:fixed;bottom:16px;right:16px;z-index:9999;padding:10px 16px;background:#fff;color:#000;border:none;border-radius:8px;font-weight:600;cursor:pointer;">Continue with Google</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://kooibnqnzgwmhxpkcqxs.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YOUR_FULL_KEY_HERE";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  document.getElementById("google-login-btn")?.addEventListener("click", async () => {
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: "https://gogavaioane13-alt.github.io/Elo/"
+      }
+    });
+    if (error) alert(error.message);
+  });
+</script>
+
 </body>
 </html>
